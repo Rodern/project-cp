@@ -1,0 +1,596 @@
+/* Enko Brand Colors */
+:root {
+    --color-maroon: #8B1F3D;
+    --color-navy: #001A4D;
+    --color-green: #019C01;
+    --color-gold: #F5A623;
+    --color-light-bg: #F8F8F8;
+    --color-text-dark: #333333;
+    --color-text-light: #FFFFFF;
+    --color-border: #E0E0E0;
+    --color-teal: #00BCD4;
+    --color-teal-dark: #0097A7;
+    --color-pink: #E91E63;
+    --color-pink-dark: #C2185B;
+    
+    /* Animations */
+    --slide-duration: 3s;
+    --fade-duration: 0.8s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #000;
+    color: var(--color-text-dark);
+}
+
+/* Slideshow Container */
+.slideshow-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slides-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Individual Slide */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    z-index: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 10;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.slide.hidden {
+    opacity: 0;
+    z-index: 0;
+}
+
+/* Title Slide */
+.slide.title-slide {
+    background: linear-gradient(135deg, var(--color-maroon) 0%, var(--color-navy) 100%);
+    color: var(--color-text-light);
+    text-align: center;
+    padding: 2rem;
+}
+
+.slide.title-slide h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.slide.title-slide p {
+    font-size: 1.5rem;
+    font-weight: 300;
+    opacity: 0.95;
+}
+
+/* Name Slide */
+.slide.name-slide {
+    background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-maroon) 100%);
+    color: var(--color-text-light);
+    text-align: center;
+    padding: 2rem;
+}
+
+.slide.name-slide h2 {
+    font-size: 3rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.5px;
+}
+
+.slide.name-slide .class-year {
+    font-size: 1.3rem;
+    font-weight: 300;
+    opacity: 0.9;
+    letter-spacing: 1px;
+}
+
+/* ============ IMAGE SLIDES ============ */
+
+/* Base */
+.slide.image-slide {
+    overflow: hidden;
+}
+
+/* Background texture overlay */
+.slide.image-slide .slide-bg-texture {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url('backgrounds/Zoom background 1.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.08;
+}
+
+/* Before Slide Theme — Teal + Navy */
+.slide.image-slide.before-slide {
+    background: linear-gradient(160deg, #001A4D 0%, #002a5e 40%, #001A4D 100%);
+}
+
+/* After Slide Theme — Hot Pink + Maroon */
+.slide.image-slide.after-slide {
+    background: linear-gradient(160deg, #8B1F3D 0%, #6e1830 40%, #8B1F3D 100%);
+}
+
+/* Diagonal Fold Effect */
+.slide.image-slide::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.before-slide::after {
+    background: linear-gradient(135deg, rgba(0, 188, 212, 0.06) 0%, transparent 50%);
+}
+
+.after-slide::after {
+    background: linear-gradient(135deg, rgba(233, 30, 99, 0.06) 0%, transparent 50%);
+}
+
+/* Decorative Waves */
+.slide.image-slide .deco-wave {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.slide.image-slide .deco-wave-top {
+    top: 0;
+}
+
+.slide.image-slide .deco-wave-bottom {
+    bottom: 0;
+}
+
+.slide.image-slide .deco-wave svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.slide.image-slide .deco-wave svg path {
+    fill: rgba(255, 255, 255, 0.03);
+}
+
+.before-slide .deco-wave svg path {
+    fill: rgba(0, 188, 212, 0.12);
+}
+
+.after-slide .deco-wave svg path {
+    fill: rgba(233, 30, 99, 0.12);
+}
+
+/* Decorative Geometric Shapes */
+.slide.image-slide .deco-shapes {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.slide.image-slide .deco-shapes .shape {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.before-slide .deco-shapes .shape {
+    background: rgba(0, 188, 212, 0.08);
+}
+
+.after-slide .deco-shapes .shape {
+    background: rgba(233, 30, 99, 0.08);
+}
+
+.slide.image-slide .deco-shapes .shape-1 {
+    width: 400px;
+    height: 400px;
+    top: -150px;
+    right: -100px;
+}
+
+.slide.image-slide .deco-shapes .shape-2 {
+    width: 80px;
+    height: 80px;
+    bottom: 25%;
+    left: 5%;
+}
+
+.slide.image-slide .deco-shapes .shape-3 {
+    width: 24px;
+    height: 24px;
+    top: 30%;
+    right: 12%;
+    background: rgba(1, 156, 1, 0.15) !important;
+}
+
+/* Image Styling */
+.slide.image-slide img {
+    max-width: 80%;
+    max-height: 80%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    position: relative;
+    z-index: 5;
+}
+
+.before-slide img {
+    border: 2px solid rgba(0, 188, 212, 0.3);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 6px rgba(0, 188, 212, 0.08);
+}
+
+.after-slide img {
+    border: 2px solid rgba(233, 30, 99, 0.3);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 6px rgba(233, 30, 99, 0.08);
+}
+
+/* Slide-Level Corner Decorations */
+.slide.image-slide .frame-corner {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.before-slide .frame-corner {
+    border-color: var(--color-teal);
+}
+
+.after-slide .frame-corner {
+    border-color: var(--color-pink);
+}
+
+.corner-tl {
+    top: 2rem;
+    left: 2rem;
+    border-top: 3px solid;
+    border-left: 3px solid;
+}
+
+.corner-tr {
+    top: 2rem;
+    right: 2rem;
+    border-top: 3px solid;
+    border-right: 3px solid;
+}
+
+.corner-bl {
+    bottom: 2rem;
+    left: 2rem;
+    border-bottom: 3px solid;
+    border-left: 3px solid;
+}
+
+.corner-br {
+    bottom: 2rem;
+    right: 2rem;
+    border-bottom: 3px solid;
+    border-right: 3px solid;
+}
+
+/* Green Tertiary Accent Dot */
+.slide.image-slide .accent-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-green);
+    z-index: 7;
+    pointer-events: none;
+    box-shadow: 0 0 12px rgba(1, 156, 1, 0.3);
+}
+
+.before-slide .accent-dot {
+    top: 35%;
+    left: 6%;
+}
+
+.after-slide .accent-dot {
+    top: 65%;
+    right: 6%;
+}
+
+/* Image Label — Bold Redesign */
+.slide.image-slide .image-label {
+    position: absolute;
+    z-index: 10;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 3rem;
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 12px;
+    text-transform: uppercase;
+    padding: 0.8rem 2.5rem;
+    border-radius: 6px;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.before-slide .image-label {
+    background: linear-gradient(135deg, rgba(0, 188, 212, 0.15), rgba(0, 26, 77, 0.85));
+    color: var(--color-teal);
+    border: 1px solid rgba(0, 188, 212, 0.3);
+    text-shadow: 0 0 30px rgba(0, 188, 212, 0.5), 0 0 60px rgba(0, 188, 212, 0.2);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.after-slide .image-label {
+    background: linear-gradient(135deg, rgba(233, 30, 99, 0.15), rgba(139, 31, 61, 0.85));
+    color: var(--color-pink);
+    border: 1px solid rgba(233, 30, 99, 0.3);
+    text-shadow: 0 0 30px rgba(233, 30, 99, 0.5), 0 0 60px rgba(233, 30, 99, 0.2);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Slide Counter & Controls */
+.slide-controls {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 30;
+}
+
+.slideshow-container:hover .slide-controls {
+    opacity: 1;
+}
+
+.control-btn {
+    background-color: rgba(0, 0, 0, 0.6);
+    color: var(--color-text-light);
+    border: none;
+    padding: 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(4px);
+}
+
+.control-btn:hover {
+    background-color: rgba(139, 31, 61, 0.8);
+    transform: scale(1.1);
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+.slide-counter {
+    background-color: rgba(0, 0, 0, 0.6);
+    color: var(--color-text-light);
+    padding: 0.6rem 1rem;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+}
+
+.slide-input {
+    background-color: rgba(139, 31, 61, 0.7);
+    color: var(--color-text-light);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    width: 3rem;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.slide-input:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    background-color: rgba(139, 31, 61, 0.9);
+}
+
+.slide-input:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    background-color: rgba(139, 31, 61, 0.95);
+    box-shadow: 0 0 8px rgba(245, 166, 35, 0.3);
+}
+
+.slide-input::-webkit-outer-spin-button,
+.slide-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.slide-input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.counter-separator,
+.total-slides {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .slide.title-slide h1 {
+        font-size: 2.5rem;
+    }
+
+    .slide.title-slide p {
+        font-size: 1.2rem;
+    }
+
+    .slide.name-slide h2 {
+        font-size: 2rem;
+    }
+
+    .slide.name-slide .class-year {
+        font-size: 1.1rem;
+    }
+
+    .slide.image-slide .image-label {
+        bottom: 2rem;
+        font-size: 1.5rem;
+        letter-spacing: 8px;
+        padding: 0.6rem 1.5rem;
+    }
+
+    .slide.image-slide .deco-wave {
+        height: 60px;
+    }
+
+    .slide.image-slide .frame-corner {
+        width: 20px;
+        height: 20px;
+    }
+
+    .corner-tl { top: 1.5rem; left: 1.5rem; }
+    .corner-tr { top: 1.5rem; right: 1.5rem; }
+    .corner-bl { bottom: 1.5rem; left: 1.5rem; }
+    .corner-br { bottom: 1.5rem; right: 1.5rem; }
+
+    .slide-controls {
+        bottom: 1.5rem;
+        right: 1.5rem;
+        gap: 0.7rem;
+    }
+
+    .control-btn {
+        padding: 0.4rem;
+    }
+
+    .slide-counter {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    .slide-input {
+        width: 2.5rem;
+        padding: 0.25rem 0.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .slide.title-slide h1 {
+        font-size: 1.8rem;
+    }
+
+    .slide.title-slide p {
+        font-size: 0.95rem;
+    }
+
+    .slide.name-slide h2 {
+        font-size: 1.5rem;
+    }
+
+    .slide.name-slide .class-year {
+        font-size: 0.9rem;
+    }
+
+    .slide.image-slide .image-label {
+        bottom: 1.5rem;
+        font-size: 1.1rem;
+        letter-spacing: 6px;
+        padding: 0.4rem 1rem;
+    }
+
+    .slide.image-slide .deco-wave {
+        height: 40px;
+    }
+
+    .slide.image-slide .frame-corner {
+        width: 16px;
+        height: 16px;
+    }
+
+    .corner-tl { top: 1rem; left: 1rem; }
+    .corner-tr { top: 1rem; right: 1rem; }
+    .corner-bl { bottom: 1rem; left: 1rem; }
+    .corner-br { bottom: 1rem; right: 1rem; }
+
+    .slide-controls {
+        bottom: 1rem;
+        right: 1rem;
+        gap: 0.5rem;
+    }
+
+    .control-btn {
+        padding: 0.35rem;
+    }
+
+    .control-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .slide-counter {
+        padding: 0.4rem 0.7rem;
+        font-size: 0.8rem;
+    }
+
+    .slide-input {
+        width: 2rem;
+        padding: 0.2rem 0.4rem;
+        font-size: 0.8rem;
+    }
+}
+

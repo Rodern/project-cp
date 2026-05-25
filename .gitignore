@@ -1,0 +1,3 @@
+# Ignore all files in the "after" and "before" directories
+images/after/*
+images/before/*
